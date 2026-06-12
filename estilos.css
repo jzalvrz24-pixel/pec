@@ -1,0 +1,570 @@
+:root {
+    --rosa-principal: #00bcd4;  /* Azul Claro/Cian para botones y pestañas activas */
+    --negro-menu: #0d233a;      /* Azul Fuerte/Marino para el fondo del menú */
+    --negro-texto: #0a192f;     /* Azul muy oscuro para que los títulos resalten */
+    --texto-gris: #5a6e85;      /* Gris azulado para los párrafos y descripciones */
+    --fondo-tarjeta: #ffffff;   /* Blanco limpio para el fondo de las tarjetas */
+}
+
+/* --- ESTILOS GENERALES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--gris-fondo);
+    color: var(--negro-texto);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+/* --- ENCABEZADO INSTITUCIONAL --- */
+.main-header {
+    background-color: var(--negro-menu);
+    color: white;
+    padding: 20px 0;
+    border-bottom: 3px solid var(--rosa-principal);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-institucional {
+    height: 65px;
+    width: auto;
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.5));
+}
+
+.header-titles h1 {
+    font-size: 22px;
+    letter-spacing: -0.5px;
+}
+
+.subtitulo-ubicacion {
+    font-size: 14px;
+    color: #a0aec0;
+    margin-top: 2px;
+    font-weight: 500;
+}
+
+.subtitulo-ubicacion i {
+    color: var(--rosa-principal);
+}
+
+.header-right {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+}
+
+.tag-repositorio {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+.tag-proyecto {
+    font-size: 14px;
+    color: #cbd5e0;
+}
+
+.tag-proyecto strong {
+    color: var(--rosa-principal);
+    background: rgba(255, 74, 141, 0.15);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* --- BARRA DE NAVEGACIÓN --- */
+.navbar {
+    background-color: #1a1a1a; 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 18px 20px;
+    display: inline-block;
+    transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.nav-link i {
+    margin-right: 6px;
+    font-size: 14px;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: white;
+    background-color: var(--rosa-principal);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* Líneas decorativas modernas */
+.linea-decorativa {
+    width: 60px;
+    height: 4px;
+    background-color: var(--rosa-principal);
+    margin: 12px 0 20px 0;
+    border-radius: 2px;
+}
+
+.linea-decorativa-centrada {
+    width: 60px;
+    height: 4px;
+    background-color: var(--rosa-principal);
+    margin: 12px auto 30px auto;
+    border-radius: 2px;
+}
+
+/* --- SECCIÓN BIENVENIDA --- */
+.bienvenida-block {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 50px;
+    background-color: var(--blanco-tarjeta);
+    padding: 40px;
+    border-radius: var(--border-radius-custom);
+    align-items: center;
+    margin-bottom: 50px;
+    box-shadow: var(--sombra-suave);
+}
+
+.bienvenida-image-wrapper {
+    overflow: hidden;
+    border-radius: calc(var(--border-radius-custom) - 4px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    height: 100%;
+}
+
+.bienvenida-block img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.bienvenida-block:hover img {
+    transform: scale(1.03);
+}
+
+.bienvenida-texto h2 {
+    font-size: 36px;
+    color: var(--negro-texto);
+    letter-spacing: -1px;
+}
+
+.bienvenida-texto p {
+    font-size: 16px;
+    color: var(--texto-gris);
+    line-height: 1.8;
+}
+
+/* --- SECCIÓN IDENTIDAD (Misión, Visión, Valores) --- */
+.grid-tres-columnas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.tarjeta-blanca {
+    background-color: var(--blanco-tarjeta);
+    padding: 40px 30px;
+    border-radius: var(--border-radius-custom);
+    box-shadow: var(--sombra-suave);
+    border: 1px solid rgba(0,0,0,0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-blanca:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.tarjeta-icono {
+    background: rgba(255, 74, 141, 0.1);
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.tarjeta-icono i {
+    font-size: 24px;
+    color: var(--rosa-principal);
+}
+
+.tarjeta-blanca h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: var(--negro-texto);
+}
+
+.tarjeta-blanca p {
+    font-size: 15px;
+    color: var(--texto-gris);
+    line-height: 1.7;
+}
+
+.lista-valores {
+    list-style: none;
+}
+
+.lista-valores li {
+    font-size: 15px;
+    color: var(--texto-gris);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lista-valores li i {
+    color: #2dce89; /* Un verde amigable para las viñetas de éxito */
+    font-size: 16px;
+}
+
+/* --- SECCIÓN ACCESOS RÁPIDOS --- */
+.seccion-accesos {
+    margin-top: 60px;
+}
+
+.seccion-accesos h3 {
+    font-size: 26px;
+    text-align: center;
+    color: var(--negro-texto);
+}
+
+.grid-accesos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.btn-acceso {
+    background-color: var(--blanco-tarjeta);
+    color: var(--negro-texto);
+    padding: 35px 25px;
+    border-radius: var(--border-radius-custom);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: var(--sombra-suave);
+    border: 1px solid rgba(0,0,0,0.01);
+}
+
+.btn-acceso span {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+}
+
+.btn-icono {
+    background-color: var(--negro-menu);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-icono i {
+    font-size: 24px;
+    color: var(--rosa-principal);
+}
+
+.btn-acceso:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(255, 74, 141, 0.15);
+    border-color: rgba(255, 74, 141, 0.3);
+}
+
+.btn-acceso:hover .btn-icono {
+    background-color: var(--rosa-principal);
+}
+
+.btn-acceso:hover .btn-icono i {
+    color: white;
+}
+
+/* --- FORMULARIOS Y CONTACTO --- */
+.contenedor-formulario-central {
+    max-width: 550px;
+    margin: 40px auto;
+    background-color: var(--blanco-tarjeta);
+    padding: 45px;
+    border-radius: var(--border-radius-custom);
+    box-shadow: var(--sombra-suave);
+}
+
+.contenedor-formulario-central h3 {
+    margin-bottom: 25px;
+    font-size: 24px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 14px 20px;
+    background-color: #f4f6f9;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--rosa-principal);
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(255, 74, 141, 0.15);
+}
+
+.btn-enviar-original {
+    width: 100%;
+    background-color: var(--rosa-principal);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 74, 141, 0.3);
+}
+
+.btn-enviar-original:hover {
+    background-color: var(--rosa-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 74, 141, 0.4);
+}
+
+.mapa-box iframe {
+    width: 100%;
+    height: 220px;
+    border-radius: 12px;
+    margin-top: 15px;
+    border: none;
+    box-shadow: var(--sombra-suave);
+}
+
+.btn-red-social {
+    display: inline-block;
+    background-color: #1877f2; /* Color oficial de Facebook corporativo */
+    color: white;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: all 0.3s;
+}
+
+.btn-red-social:hover {
+    background-color: #165ecc;
+    transform: translateY(-2px);
+}
+
+/* --- PIE DE PÁGINA (FOOTER) --- */
+.main-footer {
+    background-color: var(--negro-menu);
+    color: #a0aec0;
+    padding: 40px 20px 20px 20px;
+    font-size: 14px;
+    margin-top: 80px;
+    border-top: 4px solid var(--rosa-principal);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 25px;
+}
+
+.footer-info p {
+    margin-bottom: 5px;
+}
+
+.footer-team {
+    color: white;
+    font-size: 15px;
+}
+
+.footer-team strong {
+    color: var(--rosa-principal);
+}
+
+.footer-social .social-link {
+    background: rgba(255,255,255,0.05);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.footer-social .social-link i {
+    font-size: 16px;
+    color: var(--rosa-principal);
+}
+
+.footer-social .social-link:hover {
+    background: var(--rosa-principal);
+}
+
+.footer-social .social-link:hover i {
+    color: white;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #718096;
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 992px) {
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    .header-logo-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .header-right {
+        text-align: center;
+    }
+    .bienvenida-block {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 25px;
+    }
+    .bienvenida-image-wrapper {
+        height: 250px;
+    }
+    .grid-tres-columnas, .grid-accesos {
+        grid-template-columns: 1fr;
+    }
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+}
+
+
+/* ==========================================================================
+   PIE DE PÁGINA UNIFICADO (LOS FRIFAYEROS)
+   ========================================================================== */
+footer {
+    background-color: var(--negro-menu); /* Tu Azul Fuerte */
+    color: #ffffff;
+    text-align: left;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 3px solid var(--rosa-principal); /* Tu Azul Claro/Cian */
+    font-family: 'Inter', sans-serif;
+}
+
+footer p {
+    margin: 8px 0;
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+footer p strong {
+    color: var(--rosa-principal);
+}
+
+footer a {
+    color: var(--rosa-principal);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
